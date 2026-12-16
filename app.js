@@ -27,7 +27,10 @@ $("#backChats").onclick=()=>{$("#chatRoom").classList.add("hidden");$("#chatList
 $("#messageForm").onsubmit=e=>{e.preventDefault();const input=$("#messageInput"),text=input.value.trim(),name=$("#chatTitle").textContent;if(!text)return;(chats[name] ||= []).push({text,sent:true});input.value="";renderChat(name);toast("Demo message saved on this device.")};
 $("#searchBtn").onclick=()=>showPage("discoverPage");
 $("#activityBtn").onclick=()=>toast("You're all caught up!");
-$("#editProfile").onclick=()=>toast("Profile editing will be added next.");
+$("#editProfile").onclick=()=>{
+  showPage("profilePage");
+  document.getElementById("editProfileForm").style.display="block";
+};
 $("#stories").addEventListener("click",()=>toast("Stories creation is coming in the next build."));
 document.getElementById("editProfile").onclick = () => {
   showPage("profilePage");
