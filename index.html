@@ -85,19 +85,23 @@
     </nav>
   </div>
   <div id="toast" class="toast" role="status"></div>
-  <script src="app.js"></script> 
+  
+<script src="app.js"></script>
 
-    <script src="app.js"></script> 
-  <div id="signup">
+<div id="signup">
   <h2>VYRO Sign Up</h2>
   <input id="name" placeholder="Your Name">
   <input id="email" type="email" placeholder="Email">
   <input id="password" type="password" placeholder="Password">
-  <button onclick="signup()">Create Account</button>
+  <button id="signupBtn">Create Account</button>
 </div>
-  <script type="module">
+
+<script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import {
+  getAuth,
+  createUserWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyD6LqcdSvOuTv0GhmlHv002-ipMrsC_Tn8",
@@ -111,7 +115,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-document.querySelector("#signup button").addEventListener("click", async () => {
+document.getElementById("signupBtn").addEventListener("click", async () => {
   const name = document.getElementById("name").value.trim();
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
@@ -129,4 +133,8 @@ document.querySelector("#signup button").addEventListener("click", async () => {
   }
 });
 </script>
+
+</body>
+</html>
+
    </body> 
