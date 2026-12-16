@@ -109,7 +109,8 @@ import {
   getAuth,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
-  sendPasswordResetEmail
+  sendPasswordResetEmail,
+  onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 const firebaseConfig = {
   apiKey: "AIzaSyD6LqcdSvOuTv0GhmlHv002-ipMrsC_Tn8",
@@ -122,7 +123,13 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    document.getElementById("signup").style.display = "none";
+  } else {
+    document.getElementById("signup").style.display = "flex";
+  }
+});
 document.getElementById("signupBtn").addEventListener("click", async () => {
   alert("VYRO button working!");
   const name = document.getElementById("name").value.trim();
