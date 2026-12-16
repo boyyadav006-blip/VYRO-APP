@@ -25,6 +25,22 @@ window.addEventListener("error", function(e) {
     <button id="resetBtn">Forgot Password?</button>
 </div>
 <div class="app-shell">
+  <div id="myProfile" style="display:none; padding:20px;">
+  <h2>My VYRO Profile</h2>
+  <img id="profilePhoto" src="" alt="Profile Photo" width="100">
+  <h3 id="profileName">VYRO User</h3>
+  <p id="profileEmail"></p>
+  <p id="profileBio">Hello VYRO</p>
+  <button id="editProfileBtn">Edit Profile</button>
+</div>
+  <div id="editProfileForm" style="display:none; padding:20px;">
+  <h2>Edit Profile</h2>
+  <input id="editName" placeholder="Your Name">
+  <textarea id="editBio" placeholder="Write your Bio"></textarea>
+  <input id="editPhoto" placeholder="Profile Photo URL">
+  <button id="saveProfileBtn">Save Profile</button>
+  <button id="cancelProfileBtn">Cancel</button>
+</div>
     <header class="topbar">
       <div class="brand"><span class="brand-mark">V</span><span>VYRO</span></div>
       <div class="top-actions">
@@ -200,6 +216,46 @@ await setDoc(doc(db, "users", userCredential.user.uid), {
   } catch (error) {
     alert(error.message);
   }
+});
+  document.getElementById("editProfileBtn").addEventListener("click", () => {
+  document.getElementById("editProfileForm").style.display = "block";
+  document.getElementById("editName").value =
+    document.getElementById("profileName").textContent;
+  document.getElementById("editBio").value =
+    document.getElementById("profileBio").textContent;
+});
+
+document.getElementById("saveProfileBtn").addEventListener("click", async () => {
+  const user = auth.currentUser;
+  if (!user) return alert("Please login first");
+
+  const name = document.getElementById("editName").value.trim();
+  const bio = document.getElementById("editBio").value.trim();
+  const photoURL = document.getElementById("editPhoto").value.trim();
+
+  try {
+    await setDoc(doc(db, "users", user.uid), {
+      name,
+      email: user.email,
+      bio,
+      photoURL,
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+
+    document.getElementById("profileName").textContent = name;
+    document.getElementById("profileBio").textContent = bio;
+    document.getElementById("profileEmail").textContent = user.email;
+    if (photoURL) document.getElementById("profilePhoto").src = photoURL;
+
+    document.getElementById("editProfileForm").style.display = "none";
+    alert("Profile saved successfully!");
+  } catch (error) {
+    alert(error.message);
+  }
+});
+
+document.getElementById("cancelProfileBtn").addEventListener("click", () => {
+  document.getElementById("editProfileForm").style.display = "none";
 });
 </script>
 </div>
