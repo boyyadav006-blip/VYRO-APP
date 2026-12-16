@@ -132,6 +132,13 @@ const auth = getAuth(app);
   const db = getFirestore(app);
 onAuthStateChanged(auth, (user) => {
   if (user) {
+    setDoc(doc(db, "users", user.uid), {
+  name: user.displayName || "VYRO User",
+  email: user.email,
+  bio: "",
+  photoURL: user.photoURL || "",
+  updatedAt: serverTimestamp()
+}, { merge: true });
     document.getElementById("signup").style.display = "none";
   } else {
     document.getElementById("signup").style.display = "flex";
