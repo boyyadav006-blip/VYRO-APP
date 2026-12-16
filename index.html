@@ -20,6 +20,8 @@ window.addEventListener("error", function(e) {
   <input id="email" type="email" placeholder="Email">
   <input id="password" type="password" placeholder="Password">
   <button id="signupBtn">Create Account</button>
+    <p>Already have an account?</p>
+<button id="loginBtn">Login</button>
 </div>
 <div class="app-shell">
     <header class="topbar">
@@ -104,9 +106,9 @@ window.addEventListener("error", function(e) {
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 import {
   getAuth,
-  createUserWithEmailAndPassword
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-
 const firebaseConfig = {
   apiKey: "AIzaSyD6LqcdSvOuTv0GhmlHv002-ipMrsC_Tn8",
   authDomain: "vyro-5ede4.firebaseapp.com",
@@ -133,6 +135,22 @@ document.getElementById("signupBtn").addEventListener("click", async () => {
   try {
     await createUserWithEmailAndPassword(auth, email, password);
     alert("VYRO account created successfully!");
+  } catch (error) {
+    alert(error.message);
+  }
+});
+  document.getElementById("loginBtn").addEventListener("click", async () => {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!email || !password) {
+    alert("Please enter email and password");
+    return;
+  }
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    alert("VYRO Login Successful!");
   } catch (error) {
     alert(error.message);
   }
