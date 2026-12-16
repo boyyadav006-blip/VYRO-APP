@@ -29,5 +29,8 @@ $("#searchBtn").onclick=()=>showPage("discoverPage");
 $("#activityBtn").onclick=()=>toast("You're all caught up!");
 $("#editProfile").onclick=()=>toast("Profile editing will be added next.");
 $("#stories").addEventListener("click",()=>toast("Stories creation is coming in the next build."));
+document.getElementById("editProfile").onclick = () => {
+  showPage("profilePage");
+};
 renderPosts();renderPeople();
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
