@@ -217,7 +217,7 @@ await setDoc(doc(db, "users", userCredential.user.uid), {
     alert(error.message);
   }
 });
-  document.getElementById("editProfileBtn").addEventListener("click", () => {
+  document.getElementById("editProfile").addEventListener("click", () => {
   document.getElementById("editProfileForm").style.display = "block";
   document.getElementById("editName").value =
     document.getElementById("profileName").textContent;
