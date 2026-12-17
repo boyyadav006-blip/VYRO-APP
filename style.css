@@ -37,3 +37,14 @@
   border-radius: 10px;
   font-size: 17px;
 }
+#editProfileForm {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 30px 20px;
+  background: #ffffff;
+  overflow-y: auto;
+}
