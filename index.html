@@ -28,7 +28,7 @@ window.addEventListener("error", function(e) {
   <div id="myProfile" style="display:none; padding:20px;">
   <h2>My VYRO Profile</h2>
   <img id="profilePhoto" src="" alt="Profile Photo" width="100">
-  <h3 id="profileName">VYRO User</h3>
+  <h3 id="hiddenProfileName">VYRO User</h3>
   <p id="profileEmail"></p>
   <p id="profileBio">Hello VYRO</p>
   <button id="editProfileBtn">Edit Profile</button>
@@ -99,8 +99,8 @@ window.addEventListener("error", function(e) {
       </section>
 
       <section id="profilePage" class="page">
-        <div class="profile-hero"><div class="avatar profile-avatar you">Y</div><div><p class="eyebrow">YOUR SPACE</p><h1>Your profile</h1><span class="muted">@your_vyro_id</span></div></div>
-        <p class="profile-bio">Creating, sharing and connecting on VYRO.</p>
+        <div class="profile-hero"><div class="avatar profile-avatar you">Y</div><div><p class="eyebrow">YOUR SPACE</p><h1 id="profileName">Your profile</h1><span class="muted">@your_vyro_id</span></div></div>
+        <p class="profile-bio" id="profilePageBio">Creating, sharing and connecting on VYRO.</p>
         <div class="stats"><div><b id="myPostCount">0</b><small>Posts</small></div><div><b>0</b><small>Followers</small></div><div><b>0</b><small>Following</small></div></div>
         <button class="outline-btn" id="editProfile">Edit profile</button>
         <h2 class="section-title">Your posts</h2><div id="myPosts" class="post-list"></div>
@@ -130,9 +130,10 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
   import {
   getFirestore,
-  doc,
-  setDoc,
-  serverTimestamp
+doc,
+setDoc,
+getDoc,
+serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 const firebaseConfig = {
   apiKey: "AIzaSyD6LqcdSvOuTv0GhmlHv002-ipMrsC_Tn8",
@@ -145,16 +146,33 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-  const db = getFirestore(app);
-onAuthStateChanged(auth, (user) => {
+ const db = getFirestore(app);
+onAuthStateChanged(auth, async (user) => {
   if (user) {
     document.getElementById("signup").style.display = "none";
+
+    try {
+      const profileRef = doc(db, "users", user.uid);
+      const profileSnap = await getDoc(profileRef);
+
+      if (profileSnap.exists()) {
+        const data = profileSnap.data();
+
+        document.getElementById("profilePageName").textContent =
+          data.name || "Your profile";
+
+        document.getElementById("profilePageBio").textContent =
+          data.bio || "Creating, sharing and connecting on VYRO.";
+      }
+    } catch (error) {
+      alert(error.message);
+    }
+
   } else {
     document.getElementById("signup").style.display = "flex";
   }
 });
 document.getElementById("signupBtn").addEventListener("click", async () => {
-  alert("VYRO button working!");
   const name = document.getElementById("name").value.trim();
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
