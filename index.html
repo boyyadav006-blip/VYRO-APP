@@ -158,11 +158,11 @@ onAuthStateChanged(auth, async (user) => {
       if (profileSnap.exists()) {
         const data = profileSnap.data();
 
-        document.getElementById("profileName").textContent =
-          data.name || "Your profile";
+       document.getElementById("profileName").textContent =
+  data.name || "Your profile";
 
-        document.getElementById("profileBio").textContent =
-          data.bio || "Creating, sharing and connecting on VYRO.";
+document.getElementById("profileBio").textContent =
+  data.bio || "Creating, sharing and connecting on VYRO.";
       }
     } catch (error) {
       alert(error.message);
