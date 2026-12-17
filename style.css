@@ -44,7 +44,21 @@
   width: 100%;
   height: 100%;
   box-sizing: border-box;
-  padding: 30px 20px;
+  padding: 50px 20px;
   background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
   overflow-y: auto;
+}
+
+#editProfileForm h2,
+#editProfileForm input,
+#editProfileForm textarea,
+#editProfileForm button {
+  width: 100%;
+  max-width: 520px;
+  box-sizing: border-box;
 }
