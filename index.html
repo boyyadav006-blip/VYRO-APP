@@ -30,7 +30,7 @@ window.addEventListener("error", function(e) {
   <img id="profilePhoto" src="" alt="Profile Photo" width="100">
   <h3 id="hiddenProfileName">VYRO User</h3>
   <p id="profileEmail"></p>
-  <p id="profileBio">Hello VYRO</p>
+  <p id="hiddenProfileBio">Hello VYRO</p>
   <button id="editProfileBtn">Edit Profile</button>
 </div>
   <div id="editProfileForm" style="display:none; padding:20px;">
@@ -158,10 +158,10 @@ onAuthStateChanged(auth, async (user) => {
       if (profileSnap.exists()) {
         const data = profileSnap.data();
 
-        document.getElementById("profilePageName").textContent =
+        document.getElementById("profileName").textContent =
           data.name || "Your profile";
 
-        document.getElementById("profilePageBio").textContent =
+        document.getElementById("profileBio").textContent =
           data.bio || "Creating, sharing and connecting on VYRO.";
       }
     } catch (error) {
