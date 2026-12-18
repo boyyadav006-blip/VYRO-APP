@@ -99,7 +99,7 @@ window.addEventListener("error", function(e) {
       </section>
 
       <section id="profilePage" class="page">
-        <div class="profile-hero"><div class="avatar profile-avatar you">Y</div><div><p class="eyebrow">YOUR SPACE</p><h1 id="profileName">Your profile</h1><span class="muted" id="profileUsername">@your_vyro_id</span></div></div>
+        <div class="profile-hero"><img id="profilePagePhoto" class="avatar profile-avatar you" src="" alt="Profile Photo"><div><p class="eyebrow">YOUR SPACE</p><h1 id="profileName">Your profile</h1><span class="muted" id="profileUsername">@your_vyro_id</span></div></div>
         <p class="profile-bio" id="profilePageBio">Creating, sharing and connecting on VYRO.</p>
         <div class="stats"><div><b id="myPostCount">0</b><small>Posts</small></div><div><b>0</b><small>Followers</small></div><div><b>0</b><small>Following</small></div></div>
         <button class="outline-btn" id="editProfile">Edit profile</button>
@@ -162,7 +162,8 @@ onAuthStateChanged(auth, async (user) => {
   data.name || "Your profile";
         document.getElementById("profileUsername").textContent =
   "@" + (data.name || "vyro_user").toLowerCase().replace(/[^a-z0-9]/g, "");
-
+document.getElementById("profilePagePhoto").src =
+  data.photoURL || "";
 document.getElementById("profilePageBio").textContent =
   data.bio || "Creating, sharing and connecting on VYRO.";
       }
