@@ -157,7 +157,14 @@ onAuthStateChanged(auth, async (user) => {
 
       if (profileSnap.exists()) {
         const data = profileSnap.data();
-
+await setDoc(doc(db, "publicProfiles", user.uid), {
+  name: data.name || "VYRO User",
+  username: (data.name || "vyro_user")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, ""),
+  bio: data.bio || "",
+  photoURL: data.photoURL || ""
+}, { merge: true });
        document.getElementById("profileName").textContent =
   data.name || "Your profile";
         document.getElementById("profileUsername").textContent =
