@@ -161,7 +161,7 @@ onAuthStateChanged(auth, async (user) => {
        document.getElementById("profileName").textContent =
   data.name || "Your profile";
         document.getElementById("profileUsername").textContent =
-  "@" + (data.username || user.uid.slice(0, 8));
+  "@" + (data.name || "vyro_user").toLowerCase().replace(/[^a-z0-9]/g, "");
 
 document.getElementById("profilePageBio").textContent =
   data.bio || "Creating, sharing and connecting on VYRO.";
