@@ -37,7 +37,7 @@ window.addEventListener("error", function(e) {
   <h2>Edit Profile</h2>
   <input id="editName" placeholder="Your Name">
   <textarea id="editBio" placeholder="Write your Bio"></textarea>
-  <input id="editPhoto" placeholder="Profile Photo URL">
+  <input id="editPhoto" type="file" accept="image/*">
   <button id="saveProfileBtn">Save Profile</button>
   <button id="cancelProfileBtn">Cancel</button>
 </div>
@@ -244,7 +244,36 @@ document.getElementById("saveProfileBtn").addEventListener("click", async () => 
 
   const name = document.getElementById("editName").value.trim();
   const bio = document.getElementById("editBio").value.trim();
-  const photoURL = document.getElementById("editPhoto").value.trim();
+  const photoFile = document.getElementById("editPhoto").files[0];
+let photoURL = "";
+
+if (photoFile) {
+  photoURL = await new Promise((resolve, reject) => {
+    const img = new Image();
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        const scale = Math.min(1, 600 / Math.max(img.width, img.height));
+
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+
+        canvas.getContext("2d").drawImage(
+          img, 0, 0, canvas.width, canvas.height
+        );
+
+        resolve(canvas.toDataURL("image/jpeg", 0.7));
+      };
+      img.onerror = reject;
+      img.src = reader.result;
+    };
+
+    reader.onerror = reject;
+    reader.readAsDataURL(photoFile);
+  });
+}
 
   try {
     await setDoc(doc(db, "users", user.uid), {
