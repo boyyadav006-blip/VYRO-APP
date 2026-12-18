@@ -149,6 +149,10 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
  const db = getFirestore(app);
+  window.vyroDB = db;
+window.vyroAuth = auth;
+window.vyroGetDocs = getDocs;
+window.vyroCollection = collection;
 onAuthStateChanged(auth, async (user) => {
   if (user) {
     document.getElementById("signup").style.display = "none";
