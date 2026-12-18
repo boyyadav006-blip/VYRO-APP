@@ -13,7 +13,70 @@ function save(){localStorage.setItem("vyro_posts",JSON.stringify(posts));localSt
 function avatar(initial,tone){return `<div class="avatar ${tone}">${initial}</div>`}
 function renderPosts(){const html=posts.map(p=>`<article class="post"><div class="post-head">${avatar(p.initial,p.tone)}<div class="meta"><b>${p.user}</b><small>@${p.handle} · ${p.time}</small></div><button class="text-btn">•••</button></div><p class="post-copy">${escapeHtml(p.text)}</p>${p.art?`<div class="post-art">${p.art}</div>`:""}<div class="post-actions"><button class="${p.liked?"liked":""}" data-like="${p.id}">${p.liked?"♥":"♡"} ${p.likes} Likes</button><button data-comment="${p.id}">▢ Comment</button><button data-share="${p.id}">↗ Share</button></div></article>`).join("");$("#posts").innerHTML=html;$("#myPosts").innerHTML=posts.filter(p=>p.handle==="your_vyro_id").map(p=>`<article class="post"><p class="post-copy">${escapeHtml(p.text)}</p></article>`).join("")||'<p class="hint">Your posts will appear here.</p>';$("#myPostCount").textContent=posts.filter(p=>p.handle==="your_vyro_id").length}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function renderPeople(filter=""){const filtered=people.filter(p=>(p.name+" "+p.handle).toLowerCase().includes(filter.toLowerCase()));$("#peopleList").innerHTML=filtered.map(p=>`<div class="person">${avatar(p.initial,p.tone)}<div class="person-info"><b>${p.name}</b><small>@${p.handle}</small></div><button class="${following.includes(p.handle)?"following-btn":"follow-btn"}" data-follow="${p.handle}">${following.includes(p.handle)?"Following":"Follow"}</button></div>`).join("")||'<p class="hint">No creators found.</p>'}
+async function renderPeople(filter = "") {
+  const list = $("#peopleList");
+
+  list.innerHTML = '<p class="hint">Loading users...</p>';
+
+  try {
+    const db = window.vyroDB;
+    const getDocs = window.vyroGetDocs;
+    const collection = window.vyroCollection;
+
+    if (!db || !getDocs || !collection) {
+      list.innerHTML = '<p class="hint">Firebase is loading. Try again.</p>';
+      return;
+    }
+
+    const snapshot = await getDocs(
+      collection(db, "publicProfiles")
+    );
+
+    const users = snapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    }));
+
+    const currentUser = window.vyroAuth?.currentUser;
+
+    const filtered = users.filter(user => {
+      if (currentUser && user.id === currentUser.uid) return false;
+
+      const searchText =
+        (user.name || "") + " " + (user.username || "");
+
+      return searchText.toLowerCase().includes(filter.toLowerCase());
+    });
+
+    list.innerHTML = filtered.map(user => {
+      const name = user.name || "VYRO User";
+      const handle = user.username || "vyro_user";
+      const initial = name.charAt(0).toUpperCase();
+      const isFollowing = following.includes(user.id);
+
+      return `
+        <div class="person">
+          ${user.photoURL
+            ? `<img class="avatar" src="${user.photoURL}" alt="">`
+            : avatar(initial, "purple")}
+          <div class="person-info">
+            <b>${escapeHtml(name)}</b>
+            <small>@${escapeHtml(handle)}</small>
+          </div>
+          <button
+            class="${isFollowing ? "following-btn" : "follow-btn"}"
+            data-follow="${user.id}">
+            ${isFollowing ? "Following" : "Follow"}
+          </button>
+        </div>
+      `;
+    }).join("") || '<p class="hint">No other users found.</p>';
+
+  } catch (error) {
+    list.innerHTML = '<p class="hint">Could not load users.</p>';
+    console.error(error);
+  }
+}
 function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav-item").forEach(n=>n.classList.toggle("selected",n.dataset.page===id));if(id==="discoverPage")renderPeople($("#peopleSearch").value)}
 document.querySelectorAll(".nav-item").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 $("#discoverBtn").onclick=()=>showPage("discoverPage");
