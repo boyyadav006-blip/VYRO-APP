@@ -95,10 +95,21 @@ window.addEventListener("error", function(e) {
 
     <div class="media-options">
       <label for="postPhoto">📷 Add Photo</label>
-      <input type="file" id="postPhoto" accept="image/*" hidden>
+      <input
+  type="file"
+  id="postPhoto"
+  accept="image/*"
+  multiple
+  hidden
+>
 
       <label for="postVideo">🎬 Add Reel</label>
-      <input type="file" id="postVideo" accept="video/*" hidden>
+      <input
+  type="file"
+  id="postVideo"
+  accept="video/*"
+  hidden
+>
     </div>
 
     <div id="mediaPreview"></div>
