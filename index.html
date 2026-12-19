@@ -166,6 +166,14 @@ onAuthStateChanged(auth, async (user) => {
 
       if (profileSnap.exists()) {
         const data = profileSnap.data();
+        window.vyroCurrentProfile = {
+  userId: user.uid,
+  name: data.name || "VYRO User",
+  username: (data.name || "vyro_user")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, ""),
+  photoURL: data.photoURL || ""
+};
 await setDoc(doc(db, "publicProfiles", user.uid), {
   name: data.name || "VYRO User",
   username: (data.name || "vyro_user")
