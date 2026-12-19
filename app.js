@@ -82,7 +82,51 @@ function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.
 document.querySelectorAll(".nav-item").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 $("#discoverBtn").onclick=()=>showPage("discoverPage");
 $("#postText").addEventListener("input",e=>$("#charCount").textContent=e.target.value.length+"/280");
-$("#publishBtn").onclick=()=>{const text=$("#postText").value.trim();if(!text)return toast("Write something first.");posts.unshift({id:Date.now(),user:"You",handle:"your_vyro_id",initial:"Y",tone:"",time:"Just now",text,likes:0,liked:false,art:""});save();$("#postText").value="";$("#charCount").textContent="0/280";renderPosts();showPage("feedPage");toast("Your post was added!")}
+$("#publishBtn").onclick = async () => {
+  const text = $("#postText").value.trim();
+
+  if (!text) return toast("Write something first.");
+
+  const user = window.vyroAuth?.currentUser;
+
+  if (!user) return toast("Please login first.");
+
+  try {
+    const post = {
+      userId: user.uid,
+      user: user.displayName || "VYRO User",
+      handle: user.uid,
+      initial: "Y",
+      tone: "",
+      text: text,
+      likes: 0,
+      liked: false,
+      art: "",
+      createdAt: window.vyroServerTimestamp()
+    };
+
+    await window.vyroAddDoc(
+      window.vyroCollection(window.vyroDB, "posts"),
+      post
+    );
+
+    posts.unshift({
+      ...post,
+      id: Date.now(),
+      time: "Just now"
+    });
+
+    save();
+    $("#postText").value = "";
+    $("#charCount").textContent = "0/280";
+    renderPosts();
+    showPage("feedPage");
+    toast("Post saved to Firebase!");
+  } catch (error) {
+    console.error(error);
+    toast("Post failed: " + error.message);
+  }
+};
 document.addEventListener("click",e=>{const like=e.target.closest("[data-like]");if(like){const p=posts.find(x=>x.id==like.dataset.like);p.liked=!p.liked;p.likes+=p.liked?1:-1;save();renderPosts()}const follow=e.target.closest("[data-follow]");if(follow){const h=follow.dataset.follow;following=following.includes(h)?following.filter(x=>x!==h):[...following,h];save();renderPeople($("#peopleSearch").value);toast(following.includes(h)?"You are now following this creator.":"You unfollowed this creator.")}const comment=e.target.closest("[data-comment]");if(comment)toast("Comments are coming in the next build.");const share=e.target.closest("[data-share]");if(share)toast("Sharing will be added in the next build.")});
 $("#peopleSearch").addEventListener("input",e=>renderPeople(e.target.value));
 document.querySelectorAll(".chat-row").forEach(row=>row.onclick=()=>{const name=row.dataset.chat;$("#chatTitle").textContent=name;$("#chatRoom").classList.remove("hidden");$("#chatList").classList.add("hidden");renderChat(name)});
