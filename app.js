@@ -105,31 +105,53 @@ document.querySelectorAll(".nav-item").forEach(b=>b.addEventListener("click",()=
 $("#discoverBtn").onclick=()=>showPage("discoverPage");
 $("#postText").addEventListener("input",e=>$("#charCount").textContent=e.target.value.length+"/280");
 
+
 const postPhotoInput = $("#postPhoto");
 const postVideoInput = $("#postVideo");
 const mediaPreview = $("#mediaPreview");
 
-postPhotoInput.addEventListener("change", () => {
-  mediaPreview.innerHTML = "";
+if (postPhotoInput && postVideoInput && mediaPreview) {
 
-  const files = Array.from(postPhotoInput.files);
+  postPhotoInput.addEventListener("change", () => {
+    mediaPreview.innerHTML = "";
 
-  if (files.length > 0) {
-    postVideoInput.value = "";
-
-    files.forEach(file => {
+    Array.from(postPhotoInput.files).forEach(file => {
       const img = document.createElement("img");
+
       img.src = URL.createObjectURL(file);
-      img.style.width = "100px";
-      img.style.height = "100px";
+      img.style.width = "120px";
+      img.style.height = "120px";
       img.style.objectFit = "cover";
       img.style.borderRadius = "12px";
       img.style.margin = "5px";
 
       mediaPreview.appendChild(img);
     });
-  }
-});
+
+    postVideoInput.value = "";
+  });
+
+  postVideoInput.addEventListener("change", () => {
+    mediaPreview.innerHTML = "";
+
+    const file = postVideoInput.files[0];
+
+    if (file) {
+      postPhotoInput.value = "";
+
+      const video = document.createElement("video");
+      video.src = URL.createObjectURL(file);
+      video.controls = true;
+      video.playsInline = true;
+      video.style.width = "100%";
+      video.style.maxHeight = "350px";
+      video.style.borderRadius = "12px";
+
+      mediaPreview.appendChild(video);
+    }
+  });
+}
+
 
 postVideoInput.addEventListener("change", () => {
   mediaPreview.innerHTML = "";
