@@ -135,7 +135,8 @@ import {
   getDoc,
   serverTimestamp,
   collection,
-  getDocs
+getDocs,
+addDoc,
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 const firebaseConfig = {
   apiKey: "AIzaSyD6LqcdSvOuTv0GhmlHv002-ipMrsC_Tn8",
@@ -153,6 +154,8 @@ const auth = getAuth(app);
 window.vyroAuth = auth;
 window.vyroGetDocs = getDocs;
 window.vyroCollection = collection;
+  window.vyroAddDoc = addDoc;
+window.vyroServerTimestamp = serverTimestamp;
 onAuthStateChanged(auth, async (user) => {
   if (user) {
     document.getElementById("signup").style.display = "none";
