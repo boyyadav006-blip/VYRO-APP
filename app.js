@@ -3,7 +3,7 @@ const samplePosts=[
 {id:2,user:"Aman Verma",handle:"aman.v",initial:"A",tone:"orange",time:"1 hour ago",text:"Starting something new today. Excited to share the journey with everyone here! 🚀",likes:18,liked:false,art:"CREATE MORE"},
 {id:3,user:"Neha Singh",handle:"neha.s",initial:"N",tone:"purple",time:"3 hours ago",text:"A reminder to take a breath, slow down and enjoy the little things. 💙",likes:42,liked:false,art:"STAY YOU"}
 ];
-let posts=JSON.parse(localStorage.getItem("vyro_posts")||"null")||samplePosts;
+let posts=JSON.parse(localStorage.getItem("vyro_posts")||"[]");
 let following=JSON.parse(localStorage.getItem("vyro_following")||"[]");
 let chats={};
 const people=[{name:"Riya Sharma",handle:"riya.creates",initial:"R",tone:"pink"},{name:"Aman Verma",handle:"aman.v",initial:"A",tone:"orange"},{name:"Neha Singh",handle:"neha.s",initial:"N",tone:"purple"},{name:"Kabir Khan",handle:"kabir.k",initial:"K",tone:"teal"}];
