@@ -34,7 +34,11 @@ const $=s=>document.querySelector(s);
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2100)}
 function save(){localStorage.setItem("vyro_posts",JSON.stringify(posts));localStorage.setItem("vyro_following",JSON.stringify(following))}
 function avatar(initial,tone){return `<div class="avatar ${tone}">${initial}</div>`}
-function renderPosts(){const html=posts.map(p=>`<article class="post"><div class="post-head">${avatar(p.initial,p.tone)}<div class="meta"><b>${p.user}</b><small>@${p.handle} · ${p.time}</small></div><button class="text-btn">•••</button></div><p class="post-copy">${escapeHtml(p.text)}</p>${p.art?`<div class="post-art">${p.art}</div>`:""}<div class="post-actions"><button class="${p.liked?"liked":""}" data-like="${p.id}">${p.liked?"♥":"♡"} ${p.likes} Likes</button><button data-comment="${p.id}">▢ Comment</button><button data-share="${p.id}">↗ Share</button></div></article>`).join("");$("#posts").innerHTML=html;$("#myPosts").innerHTML=posts.filter(p=>p.handle==="your_vyro_id").map(p=>`<article class="post"><p class="post-copy">${escapeHtml(p.text)}</p></article>`).join("")||'<p class="hint">Your posts will appear here.</p>';$("#myPostCount").textContent=posts.filter(p=>p.handle==="your_vyro_id").length}
+function renderPosts(){const html=posts.map(p=>`<article class="post"><div class="post-head">${avatar(p.initial,p.tone)}<div class="meta"><b>${p.user}</b><small>@${p.handle} · ${p.time}</small></div><button class="text-btn">•••</button></div><p class="post-copy">${escapeHtml(p.text)}</p>${p.art?`<div class="post-art">${p.art}</div>`:""}<div class="post-actions"><button class="${p.liked?"liked":""}" data-like="${p.id}">${p.liked?"♥":"♡"} ${p.likes} Likes</button><button data-comment="${p.id}">▢ Comment</button><button data-share="${p.id}">↗ Share</button></div></article>`).join("");$("#posts").innerHTML=html;$("#myPosts").innerHTML=posts.filter(p=>p.handle==="your_vyro_id").map(p=>`<article class="post"><p class="post-copy">${escapeHtml(p.text)}</p>
+
+${p.caption ? `<p class="post-copy">${escapeHtml(p.caption)}</p>` : ""}
+
+${p.hashtags ? `<p class="post-copy" style="color:#1769f5">${escapeHtml(p.hashtags)}</p>` : ""}</article>`).join("")||'<p class="hint">Your posts will appear here.</p>';$("#myPostCount").textContent=posts.filter(p=>p.handle==="your_vyro_id").length}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function renderPeople(filter = "") {
   const list = $("#peopleList");
@@ -174,6 +178,8 @@ postVideoInput.addEventListener("change", () => {
 
 $("#publishBtn").onclick = async () => {
   const text = $("#postText").value.trim();
+  const caption = $("#postCaption").value.trim();
+const hashtags = $("#postHashtags").value.trim();
   if (!text) return toast("Write something first.");
 
   const user = window.vyroAuth?.currentUser;
@@ -195,6 +201,8 @@ $("#publishBtn").onclick = async () => {
         tone: "purple",
         time: "Just now",
         text: text,
+        caption: caption,
+hashtags: hashtags,
         likes: 0,
         liked: false,
         art: "",
@@ -203,6 +211,8 @@ $("#publishBtn").onclick = async () => {
     );
 
     $("#postText").value = "";
+    $("#postCaption").value = "";
+$("#postHashtags").value = "";
     $("#charCount").textContent = "0/280";
 
     await loadPostsFromFirebase();
