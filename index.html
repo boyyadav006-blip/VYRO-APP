@@ -72,15 +72,45 @@ window.addEventListener("error", function(e) {
         <div id="peopleList" class="people-list"></div>
       </section>
 
-      <section id="createPage" class="page">
-        <p class="eyebrow">MAKE SOMETHING</p><h1>Create a post</h1>
-        <div class="composer card">
-          <div class="composer-user"><div class="avatar you">Y</div><div><b>Your profile</b><small>Sharing with everyone</small></div></div>
-          <textarea id="postText" maxlength="280" placeholder="What would you like to share?"></textarea>
-          <div class="composer-bottom"><span id="charCount">0/280</span><button class="primary-btn" id="publishBtn">Publish post</button></div>
-        </div>
-        <p class="hint">This starter version saves posts only in this browser on this device.</p>
-      </section>
+  
+<section id="createPage" class="page">
+  <p class="eyebrow">MAKE SOMETHING</p>
+  <h1>Create a post</h1>
+
+  <div class="composer card">
+
+    <div class="composer-user">
+      <div class="avatar you">Y</div>
+      <div>
+        <b>Your profile</b>
+        <small>Sharing with everyone</small>
+      </div>
+    </div>
+
+    <textarea
+      id="postText"
+      maxlength="280"
+      placeholder="What would you like to share?"
+    ></textarea>
+
+    <div class="media-options">
+      <label for="postPhoto">📷 Add Photo</label>
+      <input type="file" id="postPhoto" accept="image/*" hidden>
+
+      <label for="postVideo">🎬 Add Reel</label>
+      <input type="file" id="postVideo" accept="video/*" hidden>
+    </div>
+
+    <div id="mediaPreview"></div>
+
+    <div class="composer-bottom">
+      <span id="charCount">0/280</span>
+      <button class="primary-btn" id="publishBtn">Publish</button>
+    </div>
+
+  </div>
+</section>
+
 
       <section id="chatPage" class="page">
         <p class="eyebrow">SAY HELLO</p><h1>Messages</h1>
