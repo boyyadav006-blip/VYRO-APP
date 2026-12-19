@@ -106,6 +106,47 @@ $("#discoverBtn").onclick=()=>showPage("discoverPage");
 $("#postText").addEventListener("input",e=>$("#charCount").textContent=e.target.value.length+"/280");
 $("#publishBtn").onclick = async () => {
   const text = $("#postText").value.trim();
+  if (!text) return toast("Write something first.");
+
+  const user = window.vyroAuth?.currentUser;
+  const profile = window.vyroCurrentProfile;
+
+  if (!user || !profile) {
+    return toast("Please login first.");
+  }
+
+  try {
+    await window.vyroAddDoc(
+      window.vyroCollection(window.vyroDB, "posts"),
+      {
+        userId: user.uid,
+        user: profile.name,
+        handle: profile.username,
+        photoURL: profile.photoURL || "",
+        initial: profile.name.charAt(0).toUpperCase(),
+        tone: "purple",
+        time: "Just now",
+        text: text,
+        likes: 0,
+        liked: false,
+        art: "",
+        createdAt: window.vyroServerTimestamp()
+      }
+    );
+
+    $("#postText").value = "";
+    $("#charCount").textContent = "0/280";
+
+    await loadPostsFromFirebase();
+    showPage("feedPage");
+    toast("Post published successfully!");
+
+  } catch (error) {
+    console.error(error);
+    toast("Post failed: " + error.message);
+  }
+};
+  const text = $("#postText").value.trim();
 
   if (!text) return toast("Write something first.");
 
