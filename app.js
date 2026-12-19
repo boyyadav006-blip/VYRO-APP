@@ -159,9 +159,6 @@ $("#editProfile").onclick=()=>{
   document.getElementById("editProfileForm").style.display="block";
 };
 $("#stories").addEventListener("click",()=>toast("Stories creation is coming in the next build."));
-document.getElementById("editProfile").onclick = () => {
-  showPage("profilePage");
-};
 loadPostsFromFirebase();
 renderPeople();
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
