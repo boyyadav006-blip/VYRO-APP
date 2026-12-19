@@ -7,6 +7,28 @@ localStorage.removeItem("vyro_posts");
 let posts=JSON.parse(localStorage.getItem("vyro_posts")||"[]");
 let following=JSON.parse(localStorage.getItem("vyro_following")||"[]");
 let chats={};
+async function loadPostsFromFirebase() {
+  try {
+    const snapshot = await window.vyroGetDocs(
+      window.vyroCollection(window.vyroDB, "posts")
+    );
+
+    posts = snapshot.docs.map(doc => {
+      const data = doc.data();
+
+      return {
+        ...data,
+        id: doc.id,
+        time: "Recently"
+      };
+    });
+
+    renderPosts();
+
+  } catch (error) {
+    console.error("Post loading error:", error);
+  }
+}
 const people=[{name:"Riya Sharma",handle:"riya.creates",initial:"R",tone:"pink"},{name:"Aman Verma",handle:"aman.v",initial:"A",tone:"orange"},{name:"Neha Singh",handle:"neha.s",initial:"N",tone:"purple"},{name:"Kabir Khan",handle:"kabir.k",initial:"K",tone:"teal"}];
 const $=s=>document.querySelector(s);
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2100)}
@@ -143,5 +165,6 @@ $("#stories").addEventListener("click",()=>toast("Stories creation is coming in 
 document.getElementById("editProfile").onclick = () => {
   showPage("profilePage");
 };
-renderPosts();renderPeople();
+loadPostsFromFirebase();
+renderPeople();
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
