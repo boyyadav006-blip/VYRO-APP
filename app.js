@@ -108,6 +108,7 @@ function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.
 if(id==="profilePage") {
   document.getElementById("profilePage").style.opacity = "1";
 }
+}
 document.querySelectorAll(".nav-item").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 $("#discoverBtn").onclick=()=>showPage("discoverPage");
 $("#postText").addEventListener("input",e=>$("#charCount").textContent=e.target.value.length+"/280");
