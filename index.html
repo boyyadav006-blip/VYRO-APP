@@ -391,6 +391,12 @@ if (photoFile) {
 );
 
     document.getElementById("profileName").textContent = name;
+    localStorage.setItem("vyro_profile", JSON.stringify({
+  name: name,
+  username: name.toLowerCase().replace(/[^a-z0-9]/g, ""),
+  photoURL: photoURL || "",
+  bio: bio
+}));
     document.getElementById("profilePageBio").textContent = bio;
     document.getElementById("profileEmail").textContent = user.email;
     if (photoURL) document.getElementById("profilePhoto").src = photoURL;
