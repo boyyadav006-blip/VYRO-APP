@@ -380,7 +380,7 @@ if (photoFile) {
 }
 
   try {
-    setDoc(doc(db, "publicProfiles", user.uid), {
+    await setDoc(doc(db, "publicProfiles", user.uid), {
       name,
       email: user.email,
       bio,
