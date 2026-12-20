@@ -212,6 +212,23 @@ window.vyroCollection = collection;
 window.vyroServerTimestamp = serverTimestamp;
 onAuthStateChanged(auth, async (user) => {
   if (user) {
+    const cachedProfile = localStorage.getItem("vyro_profile");
+
+if (cachedProfile) {
+  const cached = JSON.parse(cachedProfile);
+
+  document.getElementById("profileName").textContent =
+    cached.name || "Your profile";
+
+  document.getElementById("profileUsername").textContent =
+    "@" + (cached.username || "vyro_user");
+
+  document.getElementById("profilePagePhoto").src =
+    cached.photoURL || "";
+
+  document.getElementById("profilePageBio").textContent =
+    cached.bio || "Creating, sharing and connecting on VYRO.";
+}
     document.getElementById("signup").style.display = "none";
 
     try {
@@ -220,6 +237,14 @@ onAuthStateChanged(auth, async (user) => {
 
       if (profileSnap.exists()) {
         const data = profileSnap.data();
+        localStorage.setItem("vyro_profile", JSON.stringify({
+  name: data.name || "VYRO User",
+  username: (data.name || "vyro_user")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, ""),
+  photoURL: data.photoURL || "",
+  bio: data.bio || ""
+}));
         window.vyroCurrentProfile = {
   userId: user.uid,
   name: data.name || "VYRO User",
@@ -355,7 +380,7 @@ if (photoFile) {
 }
 
   try {
-    await setDoc(doc(db, "users", user.uid), {
+    setDoc(doc(db, "publicProfiles", user.uid), {
       name,
       email: user.email,
       bio,
