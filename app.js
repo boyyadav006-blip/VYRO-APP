@@ -104,7 +104,10 @@ async function renderPeople(filter = "") {
     console.error(error);
   }
 }
-function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav-item").forEach(n=>n.classList.toggle("selected",n.dataset.page===id));if(id==="discoverPage")renderPeople($("#peopleSearch").value)}
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav-item").forEach(n=>n.classList.toggle("selected",n.dataset.page===id));if(id==="discoverPage") renderPeople($("#peopleSearch").value);
+if(id==="profilePage") {
+  document.getElementById("profilePage").style.opacity = "1";
+}
 document.querySelectorAll(".nav-item").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 $("#discoverBtn").onclick=()=>showPage("discoverPage");
 $("#postText").addEventListener("input",e=>$("#charCount").textContent=e.target.value.length+"/280");
