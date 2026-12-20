@@ -266,7 +266,7 @@ document.getElementById("signupBtn").addEventListener("click", async () => {
   try {
     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
 
-await setDoc(doc(db, "users", userCredential.user.uid), {
+setDoc(doc(db, "publicProfiles", user.uid), {
   name: name,
   email: email,
   bio: "",
@@ -361,7 +361,9 @@ if (photoFile) {
       bio,
       photoURL,
       updatedAt: serverTimestamp()
-    }, { merge: true });
+    }, { merge: true }).catch(error =>
+  console.error("Public profile sync error:", error)
+);
 
     document.getElementById("profileName").textContent = name;
     document.getElementById("profilePageBio").textContent = bio;
