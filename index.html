@@ -205,6 +205,15 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
  const db = getFirestore(app);
+  const SUPABASE_URL = "";
+const SUPABASE_KEY = "YAHAN_APNI_PUBLISHABLE_KEY";
+
+const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+window.vyroSupabase = supabase;
   window.vyroDB = db;
 window.vyroAuth = auth;
 window.vyroGetDocs = getDocs;
