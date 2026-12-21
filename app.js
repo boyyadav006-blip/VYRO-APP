@@ -180,20 +180,53 @@ postVideoInput.addEventListener("change", () => {
   }
 });
 
+
 $("#publishBtn").onclick = async () => {
   const text = $("#postText").value.trim();
   const caption = $("#postCaption").value.trim();
-const hashtags = $("#postHashtags").value.trim();
-  if (!text) return toast("Write something first.");
+  const hashtags = $("#postHashtags").value.trim();
+
+  const photoFiles = Array.from($("#postPhoto").files || []);
+  const videoFile = $("#postVideo").files?.[0];
+
+  if (!text && !caption && !photoFiles.length && !videoFile) {
+    return toast("Please add text or media.");
+  }
 
   const user = window.vyroAuth?.currentUser;
   const profile = window.vyroCurrentProfile;
+  const supabase = window.vyroSupabase;
 
-  if (!user || !profile) {
-    return toast("Please login first.");
-  }
+  if (!user || !profile) return toast("Please login first.");
+  if (!supabase) return toast("Supabase not connected.");
 
   try {
+    const mediaItems = [];
+    const files = videoFile ? [videoFile] : photoFiles;
+
+    for (const file of files) {
+      const filePath = user.uid + "/" + Date.now() + "_" +
+        file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+
+      const { error } = await supabase.storage
+        .from("vyro-media")
+        .upload(filePath, file, {
+          contentType: file.type,
+          upsert: false
+        });
+
+      if (error) throw error;
+
+      const { data } = supabase.storage
+        .from("vyro-media")
+        .getPublicUrl(filePath);
+
+      mediaItems.push({
+        url: data.publicUrl,
+        type: file.type.startsWith("video/") ? "video" : "image"
+      });
+    }
+
     await window.vyroAddDoc(
       window.vyroCollection(window.vyroDB, "posts"),
       {
@@ -204,9 +237,10 @@ const hashtags = $("#postHashtags").value.trim();
         initial: profile.name.charAt(0).toUpperCase(),
         tone: "purple",
         time: "Just now",
-        text: text,
-        caption: caption,
-hashtags: hashtags,
+        text,
+        caption,
+        hashtags,
+        mediaItems,
         likes: 0,
         liked: false,
         art: "",
@@ -216,7 +250,10 @@ hashtags: hashtags,
 
     $("#postText").value = "";
     $("#postCaption").value = "";
-$("#postHashtags").value = "";
+    $("#postHashtags").value = "";
+    $("#postPhoto").value = "";
+    $("#postVideo").value = "";
+    $("#mediaPreview").innerHTML = "";
     $("#charCount").textContent = "0/280";
 
     await loadPostsFromFirebase();
@@ -224,10 +261,11 @@ $("#postHashtags").value = "";
     toast("Post published successfully!");
 
   } catch (error) {
-    console.error(error);
+    console.error("Publish error:", error);
     toast("Post failed: " + error.message);
   }
 };
+
 document.addEventListener("click",e=>{const like=e.target.closest("[data-like]");if(like){const p=posts.find(x=>x.id==like.dataset.like);p.liked=!p.liked;p.likes+=p.liked?1:-1;save();renderPosts()}const follow=e.target.closest("[data-follow]");if(follow){const h=follow.dataset.follow;following=following.includes(h)?following.filter(x=>x!==h):[...following,h];save();renderPeople($("#peopleSearch").value);toast(following.includes(h)?"You are now following this creator.":"You unfollowed this creator.")}const comment=e.target.closest("[data-comment]");if(comment)toast("Comments are coming in the next build.");const share=e.target.closest("[data-share]");if(share)toast("Sharing will be added in the next build.")});
 $("#peopleSearch").addEventListener("input",e=>renderPeople(e.target.value));
 document.querySelectorAll(".chat-row").forEach(row=>row.onclick=()=>{const name=row.dataset.chat;$("#chatTitle").textContent=name;$("#chatRoom").classList.remove("hidden");$("#chatList").classList.add("hidden");renderChat(name)});
