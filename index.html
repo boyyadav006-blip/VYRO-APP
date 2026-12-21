@@ -183,16 +183,18 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
   sendPasswordResetEmail,
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-  import {
+  
+import {
   getFirestore,
   doc,
   setDoc,
   getDoc,
   serverTimestamp,
   collection,
-getDocs,
-addDoc,
+  getDocs,
+  addDoc
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
 const firebaseConfig = {
   apiKey: "AIzaSyD6LqcdSvOuTv0GhmlHv002-ipMrsC_Tn8",
   authDomain: "vyro-5ede4.firebaseapp.com",
