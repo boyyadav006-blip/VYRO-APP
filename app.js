@@ -34,26 +34,104 @@ const $=s=>document.querySelector(s);
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2100)}
 function save(){localStorage.setItem("vyro_posts",JSON.stringify(posts));localStorage.setItem("vyro_following",JSON.stringify(following))}
 function avatar(initial,tone){return `<div class="avatar ${tone}">${initial}</div>`}
-function renderPosts(){const html=posts.map(p=>`<article class="post"><div class="post-head">${avatar(p.initial,p.tone)}<div class="meta"><b>${p.user}</b><small>@${p.handle} · ${p.time}</small></div><button class="text-btn">•••</button></div><p class="post-copy">${escapeHtml(p.text)}</p>${p.art?`<div class="post-art">${p.art}</div>`:""}<div class="post-actions"><button class="${p.liked?"liked":""}" data-like="${p.id}">${p.liked?"♥":"♡"} ${p.likes} Likes</button><button data-comment="${p.id}">▢ Comment</button><button data-share="${p.id}">↗ Share</button></div></article>`).join("");$("#posts").innerHTML=html;$("#myPosts").innerHTML=posts.filter(p=>p.handle==="your_vyro_id").map(p=>`<article class="post"><p class="post-copy">${escapeHtml(p.text)}</p>
 
-${p.caption ? `<p class="post-copy">${escapeHtml(p.caption)}</p>` : ""}
+function formatUploadTime(createdAt) {
+  if (!createdAt) return "समय उपलब्ध नहीं";
 
-${p.hashtags ? `<p class="post-copy" style="color:#1769f5">${escapeHtml(p.hashtags)}</p>` : ""}</article>`).join("")||'<p class="hint">Your posts will appear here.</p>';$("#myPostCount").textContent=posts.filter(p=>p.handle==="your_vyro_id").length}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-async function renderPeople(filter = "") {
-  const list = $("#peopleList");
+  let date;
 
-  list.innerHTML = '<p class="hint">Loading users...</p>';
+  if (createdAt.toDate) {
+    date = createdAt.toDate();
+  } else if (createdAt.seconds) {
+    date = new Date(createdAt.seconds * 1000);
+  } else {
+    date = new Date(createdAt);
+  }
 
-  try {
-    const db = window.vyroDB;
-    const getDocs = window.vyroGetDocs;
-    const collection = window.vyroCollection;
+  if (isNaN(date.getTime())) return "समय उपलब्ध नहीं";
 
-    if (!db || !getDocs || !collection) {
-      list.innerHTML = '<p class="hint">Firebase is loading. Try again.</p>';
-      return;
+  return date.toLocaleString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+    timeZone: "Asia/Kolkata"
+  });
+}
+
+function renderPostMedia(mediaItems) {
+  if (!Array.isArray(mediaItems)) return "";
+
+  return mediaItems.map(media => {
+    const url = escapeHtml(media.url || "");
+
+    if (!url) return "";
+
+    if (media.type === "video") {
+      return `<video src="${url}" controls playsinline
+        style="width:100%;border-radius:12px;margin-top:10px;"></video>`;
     }
+
+    return `<img src="${url}" alt="Post photo" loading="lazy"
+      style="width:100%;border-radius:12px;margin-top:10px;">`;
+  }).join("");
+}
+
+function renderPosts() {
+  const currentUid = window.vyroAuth?.currentUser?.uid;
+
+  const myPosts = posts.filter(p =>
+    currentUid ? p.userId === currentUid :
+    p.handle === "your_vyro_id"
+  );
+
+  const makePost = p => `
+    <article class="post">
+
+      <div class="post-head">
+        ${avatar(p.initial, p.tone)}
+        <div class="meta">
+          <b>${escapeHtml(p.user || "")}</b>
+          <small>@${escapeHtml(p.handle || "")}</small>
+          <small>अपलोड समय: ${formatUploadTime(p.createdAt)}</small>
+        </div>
+        <button class="text-btn">•••</button>
+      </div>
+
+      ${p.text ? `<p class="post-copy">${escapeHtml(p.text)}</p>` : ""}
+
+      ${renderPostMedia(p.mediaItems)}
+
+      ${p.art ? `<div class="post-art">${escapeHtml(p.art)}</div>` : ""}
+
+      ${p.caption ? `<p class="post-copy">${escapeHtml(p.caption)}</p>` : ""}
+
+      ${p.hashtags ? `<p class="post-copy" style="color:#1769f5">
+        ${escapeHtml(p.hashtags)}
+      </p>` : ""}
+
+      <div class="post-actions">
+        <button class="${p.liked ? "liked" : ""}" data-like="${p.id}">
+          ${p.liked ? "♥" : "♡"} ${p.likes || 0} Likes
+        </button>
+        <button data-comment="${p.id}">▢ Comment</button>
+        <button data-share="${p.id}">↗ Share</button>
+      </div>
+
+    </article>
+  `;
+
+  $("#posts").innerHTML = posts.map(makePost).join("");
+
+  $("#myPosts").innerHTML =
+    myPosts.map(makePost).join("") ||
+    '<p class="hint">आपकी पोस्ट यहाँ दिखाई देंगी।</p>';
+
+  $("#myPostCount").textContent = myPosts.length;
+}
+
 
     const snapshot = await getDocs(
       collection(db, "publicProfiles")
