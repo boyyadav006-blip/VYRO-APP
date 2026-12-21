@@ -170,8 +170,6 @@ window.addEventListener("error", function(e) {
     </nav>
   </div>
   <div id="toast" class="toast" role="status"></div>
-  
-<script type="module" src="app.js?v=3"></script>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
@@ -207,7 +205,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
  const db = getFirestore(app);
-  const SUPABASE_URL = "https://hynctovuetfjgcdmxuzy.supabase.co/rest/v1/";
+  const SUPABASE_URL = "https://hynctovuetfjgcdmxuzy.supabase.co";
 const SUPABASE_KEY = "sb_publishable_dWURR7kUIUSPZ2WjPgy7Bw_ELaGdlWZ";
 
 const supabase = createClient(
@@ -424,6 +422,7 @@ document.getElementById("cancelProfileBtn").addEventListener("click", () => {
   document.getElementById("editProfileForm").style.display = "none";
 });
 </script>
+  <script type="module" src="app.js?v=4"></script>
 </div>
 </body>
 </html>
