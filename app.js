@@ -253,7 +253,7 @@ postVideoInput.addEventListener("change", () => {
   }
 });
 
-} // यह बंद करने वाली लाइन नई जोड़नी है
+}
 
 $("#publishBtn").onclick = async () => {
   const text = $("#postText").value.trim();
