@@ -133,6 +133,22 @@ function renderPosts() {
 }
 
 
+    
+async function renderPeople(filter = "") {
+  const list = $("#peopleList");
+
+  list.innerHTML = '<p class="hint">Loading users...</p>';
+
+  try {
+    const db = window.vyroDB;
+    const getDocs = window.vyroGetDocs;
+    const collection = window.vyroCollection;
+
+    if (!db || !getDocs || !collection) {
+      list.innerHTML = '<p class="hint">Firebase is loading. Try again.</p>';
+      return;
+    }
+
     const snapshot = await getDocs(
       collection(db, "publicProfiles")
     );
@@ -162,7 +178,7 @@ function renderPosts() {
       return `
         <div class="person">
           ${user.photoURL
-            ? `<img class="avatar" src="${user.photoURL}" alt="">`
+            ? `<img class="avatar" src="${escapeHtml(user.photoURL)}" alt="">`
             : avatar(initial, "purple")}
           <div class="person-info">
             <b>${escapeHtml(name)}</b>
@@ -182,6 +198,7 @@ function renderPosts() {
     console.error(error);
   }
 }
+
 function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav-item").forEach(n=>n.classList.toggle("selected",n.dataset.page===id));if(id==="discoverPage") renderPeople($("#peopleSearch").value);
 if(id==="profilePage") {
   document.getElementById("profilePage").style.opacity = "1";
