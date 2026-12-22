@@ -256,6 +256,7 @@ postVideoInput.addEventListener("change", () => {
 }
 
 $("#publishBtn").onclick = async () => {
+  toast("Publish handler started!");
   const text = $("#postText").value.trim();
   const caption = $("#postCaption").value.trim();
   const hashtags = $("#postHashtags").value.trim();
