@@ -234,28 +234,6 @@ if (postPhotoInput && postVideoInput && mediaPreview) {
     postVideoInput.value = "";
   });
 
-  postVideoInput.addEventListener("change", () => {
-    mediaPreview.innerHTML = "";
-
-    const file = postVideoInput.files[0];
-
-    if (file) {
-      postPhotoInput.value = "";
-
-      const video = document.createElement("video");
-      video.src = URL.createObjectURL(file);
-      video.controls = true;
-      video.playsInline = true;
-      video.style.width = "100%";
-      video.style.maxHeight = "350px";
-      video.style.borderRadius = "12px";
-
-      mediaPreview.appendChild(video);
-    }
-  });
-}
-
-
 postVideoInput.addEventListener("change", () => {
   mediaPreview.innerHTML = "";
 
