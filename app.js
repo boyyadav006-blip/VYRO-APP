@@ -127,6 +127,7 @@ function renderPosts() {
   `;
 
   $("#posts").innerHTML = posts.map(makePost).join("");
+  console.log("Posts HTML:", $("#posts").innerHTML);
 
   $("#myPosts").innerHTML =
     myPosts.map(makePost).join("") ||
