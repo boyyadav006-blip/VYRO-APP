@@ -12,6 +12,7 @@ async function loadPostsFromFirebase() {
     const snapshot = await window.vyroGetDocs(
       window.vyroCollection(window.vyroDB, "posts")
     );
+    toast("Firebase Posts: " + snapshot.size);
 
     posts = snapshot.docs.map(doc => {
       const data = doc.data();
