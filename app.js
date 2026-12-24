@@ -29,6 +29,7 @@ async function loadPostsFromFirebase() {
     console.error("Post loading error:", error);
   }
 }
+window.vyroLoadPostsFromFirebase = loadPostsFromFirebase;
 const people=[{name:"Riya Sharma",handle:"riya.creates",initial:"R",tone:"pink"},{name:"Aman Verma",handle:"aman.v",initial:"A",tone:"orange"},{name:"Neha Singh",handle:"neha.s",initial:"N",tone:"purple"},{name:"Kabir Khan",handle:"kabir.k",initial:"K",tone:"teal"}];
 const $=s=>document.querySelector(s);
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2100)}
