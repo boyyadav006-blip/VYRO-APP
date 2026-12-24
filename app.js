@@ -1,3 +1,4 @@
+alert("VYRO APP JS LOADED");
 const samplePosts=[
 {id:1,user:"Riya Sharma",handle:"riya.creates",initial:"R",tone:"pink",time:"12 min ago",text:"Little moments, big memories. ✨ What made you smile today?",likes:24,liked:false,art:"GOOD VIBES"},
 {id:2,user:"Aman Verma",handle:"aman.v",initial:"A",tone:"orange",time:"1 hour ago",text:"Starting something new today. Excited to share the journey with everyone here! 🚀",likes:18,liked:false,art:"CREATE MORE"},
