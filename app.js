@@ -129,11 +129,16 @@ function renderPosts() {
   $("#posts").innerHTML = posts.map(makePost).join("");
   console.log("Posts HTML:", $("#posts").innerHTML);
 
-  $("#myPosts").innerHTML =
+  const myPostsBox = $("#myPosts");
+if (myPostsBox) {
+  myPostsBox.innerHTML =
     myPosts.map(makePost).join("") ||
     '<p class="hint">आपकी पोस्ट यहाँ दिखाई देंगी।</p>';
+}
 
-  $("#myPostCount").textContent = myPosts.length;
+const myPostCount = $("#myPostCount");
+if (myPostCount) {
+  myPostCount.textContent = myPosts.length;
 }
 
 
